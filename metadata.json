@@ -1,0 +1,6 @@
+{
+  "name": "PantauKota Palangka Raya — Keluhan Publik",
+  "description": "Sistem informasi web agregasi dan pemetaan keluhan publik lintas domain berbasis crowdsourcing independen untuk Kota Palangka Raya.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,110 @@
+{
+  "entities": {
+    "ComplaintReport": {
+      "title": "ComplaintReport",
+      "description": "Streamlined open-access public complaint record for Kota Palangka Raya.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 5, "maxLength": 140 },
+        "description": { "type": "string", "minLength": 15, "maxLength": 2000 },
+        "domain": {
+          "type": "string",
+          "enum": ["infrastructure", "sanitation", "mobility", "environment", "utilities", "public_safety"]
+        },
+        "tags": { "type": "array" },
+        "severity": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "status": { "type": "string", "enum": ["reported", "community_verified", "archived"] },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "locationLabel": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "district": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "images": { "type": "array" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "authorHandle": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "authorAvatarUrl": { "type": "string", "maxLength": 400 },
+        "validationCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "description",
+        "domain",
+        "tags",
+        "severity",
+        "status",
+        "latitude",
+        "longitude",
+        "locationLabel",
+        "district",
+        "images",
+        "authorUid",
+        "authorName",
+        "authorHandle",
+        "authorAvatarUrl",
+        "validationCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ComplaintValidation": {
+      "title": "ComplaintValidation",
+      "description": "One-per-user independent community confirmation for a complaint.",
+      "type": "object",
+      "properties": {
+        "complaintId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "userHandle": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["complaintId", "userId", "userName", "userHandle", "note", "createdAt"]
+    },
+    "ContributorProfile": {
+      "title": "ContributorProfile",
+      "description": "Public non-PII author profile shown on posts.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "handle": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "bio": { "type": "string", "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "handle", "bio", "photoURL", "createdAt", "updatedAt"]
+    },
+    "SeedMetadata": {
+      "title": "SeedMetadata",
+      "description": "One-time news dataset sentinel.",
+      "type": "object",
+      "properties": {
+        "seededBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "count": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seededBy", "count", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/ComplaintReport" },
+      "description": "Streamlined open-access public complaints in Kota Palangka Raya."
+    },
+    "/complaints/{complaintId}/validations/{userId}": {
+      "schema": { "$ref": "#/entities/ComplaintValidation" },
+      "description": "Community confirmations atomically linked to parent complaint counter."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/ContributorProfile" },
+      "description": "Non-PII public contributor profile."
+    },
+    "/meta/{docId}": {
+      "schema": { "$ref": "#/entities/SeedMetadata" },
+      "description": "Reference seeding sentinel."
+    }
+  }
+}
